@@ -28,7 +28,7 @@ Removes an instance from the notification bus. The argument tells which instance
 # broadcast(message, [callback])
 _Type: function_  
  
-Broadcasts a message on the notification bus. Instances subscribed to the notification bus will receive the message, and trigger their callbacks bound to the specific message.
+Broadcasts a message on the notification bus. Instances subscribed to the notification bus will receive the message, and trigger their callbacks bound to the specific message. The notification bus is global, so any instance can broadcast a message.
    
 | Argument | Type | Description |
 | --- | --- | --- |
