@@ -99,4 +99,7 @@ receiver.add("Hello", function() {
 
 // Allow the instance to trigger callbacks sent with the message enum 'world'
 receiver.add(MESSAGE.world);
+
+// Stops listening for the message string "Hello", and removes the callback
+receiver.remove("Hello");
 ```
