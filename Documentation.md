@@ -72,7 +72,7 @@ Add a trigger message to the receiver, and possibly bind a callback to this trig
 | Argument | Type | Description |
 | --- | --- | --- |
 | message | Any | Message to listen for |
-| [callback] | Function | Callback function to run when message received |
+| [callback] | Function | Callback function to run when message received <br /> **Default:** Undefined |
 
 **Returns:** N/A
 
