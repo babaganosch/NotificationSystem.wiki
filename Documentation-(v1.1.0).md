@@ -25,7 +25,7 @@ Removes an instance from the notification bus. The argument tells which instance
 
 **Returns:** N/A
 
-# broadcast(message, [callback])
+# broadcast(message, [callback, data])
 _Type: function_  
  
 Broadcasts a message on the notification bus. Instances subscribed to the notification bus will receive the message, and trigger their callbacks bound to the specific message. The notification bus is global, so any instance can broadcast a message.
@@ -34,12 +34,13 @@ Broadcasts a message on the notification bus. Instances subscribed to the notifi
 | --- | --- | --- |
 | message | Any | Message to broadcast to the receivers |
 | [callback] | Function | Function to run as a callback. This callback will trigger *after* the callback bound on the receiver end <br /> **Default:** Undefined |
+| [data] | Any | Argument passed to the callback on the receiver end <br /> **Default:** -1 |
 
 **Returns:** N/A
 
 **Examples:**  
 ```gml
-// Broadcasts the string 'Hello' on the notification bus, without any callbacks
+// Broadcasts the string "Hello" on the notification bus, without any callbacks
 broadcast("Hello");
 
 enum MESSAGE {
@@ -47,14 +48,25 @@ enum MESSAGE {
     world
 }
 
-// Broadcasts the enum 'hello' on the notification bus, without any callbacks
+// Broadcasts the enum value 'hello' on the notification bus, without any callbacks
 broadcast(MESSAGE.hello);
 
-// Broadcasts the enum 'world' on the notification bus, with a callback to trigger
+// Broadcasts the enum value 'world' on the notification bus, with a callback to trigger
 // after any callback bound on the receiver side
 broadcast(MESSAGE.world, function() {
     show_debug_message("Hello, world!");
 });
+
+// Broadcasts the string "Foo" on the notification bus, with the data value 10 sent as argument to
+// the callback bound on the receiver side
+broadcast("Foo", 10);
+
+// Broadcasts the string "Bar" on the notification bus, with a callback to trigger
+// after any callback bound on the receiver side and with the data value "foobar" sent as argument
+// to the callback bound on the receiver side
+broadcast("Bar", function() {
+    show_debug_message("Hello, hello?");
+}, "foobar");
 ```
 
 # Receiver()
