@@ -84,7 +84,7 @@ Add a trigger message to the receiver, and possibly bind a callback to this trig
 | Argument | Type | Description |
 | --- | --- | --- |
 | message | Any | Message to listen for |
-| [callback] | Function | Callback function to run when message received <br /> **Default:** Undefined |
+| [callback] | Function | Callback function to run when message received. The callback can accept one argument <br /> **Default:** Undefined |
 
 **Returns:** N/A
 
@@ -111,6 +111,11 @@ receiver.add("Hello", function() {
 
 // Allow the instance to trigger callbacks sent with the message enum 'world'
 receiver.add(MESSAGE.world);
+
+// Callback with parameter
+receiver.add("Bar", function(data) {
+   show_debug_message(data);
+});
 
 // Stops listening for the message string "Hello", and removes the callback
 receiver.remove("Hello");
